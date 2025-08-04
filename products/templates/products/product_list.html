@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products & Reviews</title>
+</head>
+<body>
+    <h1>Select a Product</h1>
+
+    <form method="get">
+        <select name="product_id" onchange="this.form.submit()">
+            <option value="">-- Choose Product --</option>
+            {% for product in products %}
+                <option value="{{ product.product_id }}" {% if product.product_id == request.GET.product_id %}selected{% endif %}>
+                    {{ product.product_id }} - {{ product.category }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    {% if selected_product %}
+        <hr>
+        <h2>Product Details</h2>
+        <p><strong>Product ID:</strong> {{ selected_product.product_id }}</p>
+        <p><strong>Category:</strong> {{ selected_product.category }}</p>
+        <p><strong>Platform:</strong> {{ selected_product.platform }}</p>
+
+        <h3>Customer Reviews</h3>
+        {% for review in reviews %}
+            <div style="border-bottom:1px solid #ccc; margin-bottom:10px;">
+                <p><strong>Rating:</strong> {{ review.rating }} ⭐</p>
+                <p>{{ review.review_text }}</p>
+                {% if review.sentiment_label %}
+                    <p><strong>Sentiment:</strong> {{ review.sentiment_label|title }}</p>
+                {% endif %}
+                <small>{{ review.review_date }}</small>
+            </div>
+        {% empty %}
+            <p>No reviews for this product.</p>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
